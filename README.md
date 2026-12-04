@@ -1,8 +1,8 @@
 # google-play-review
 
-A [Claude Code](https://claude.com/claude-code) skill that audits a **Google Workspace Marketplace** app against Google's review criteria before you submit it, and walks you through publishing.
+A [Claude Code](https://claude.com/claude-code) skill that audits an Android app against **Google Play's Developer Program Policies** before you submit it, and helps you deal with rejections and policy emails.
 
-It covers Google Workspace add-ons (Gmail, Calendar, Drive, Docs, Sheets, Slides, Meet), Editor add-ons, Google Chat apps, Drive apps and web apps. It's for the Workspace Marketplace, not the Google Play Store.
+It reads your code, manifest and SDKs (native Kotlin/Java, Compose, React Native, Expo, Flutter), asks for what only Play Console knows (Data safety answers, target audience, app access, listing text), and reports what would get the app rejected, removed or suspended.
 
 ## Install
 
@@ -13,44 +13,35 @@ git clone https://github.com/CezarDrumea/google-play-review ~/.claude/skills/goo
 ## Use
 
 ```
-/google-play-review [full|listing|oauth|code|publish|rejection|<question>]
+/google-play-review [full|privacy|permissions|payments|ads|families|listing|content|security|process|rejection|<question>]
 ```
 
 | Mode | What it does |
 | --- | --- |
-| `full` (default) | Detects the app's integrations, checks code, listing, OAuth and policy, writes `marketplace-review.md` with blockers, likely failures, recommendations and unverified items |
-| `listing` | Checks name, descriptions, graphics and links against review criteria and policies |
-| `oauth` | Checks scopes, scope parity and OAuth verification needs |
-| `code` | Code-only checks |
-| `publish` | Step-by-step publishing checklist for your app type |
-| `rejection` | Maps each point of a Google review document to its criterion and fix |
-| a question | Answers from the matching section with Google's wording |
+| `full` (default) | Maps permissions and SDKs, checks every applicable policy, cross-checks declarations against code, writes `play-review.md` |
+| `privacy`, `permissions` | User Data, prominent disclosure, Data safety, account deletion, sensitive permissions |
+| `payments`, `ads`, `families`, `listing` | Play Billing, subscriptions, ads, Families, metadata and store assets |
+| `content` | Restricted content, UGC, health, finance, gambling, AI-generated content, impersonation, IP |
+| `security` | Device abuse, deception, target API level, SDK requirements, malware |
+| `process` | Account requirements, closed testing for new accounts, declarations, review and enforcement |
+| `rejection` | Maps a rejection or policy email to the policy, the cause and the fix, plus the appeal path |
+| a question | Answers from the matching policy with its URL |
 
 ## Contents
 
 | File | Holds |
 | --- | --- |
 | `SKILL.md` | Workflow and report format |
-| `references/review-criteria.md` | Every app review criterion, for all apps and per integration |
-| `references/publishing.md` | Publish flow, OAuth, Marketplace SDK, store listing, drafts, re-review triggers, status messages |
-| `references/policies.md` | Program policies and branding rules, condensed |
-| `references/code-signals.md` | How to detect integrations in a repo and which criteria code can settle |
+| `references/review-process.md` | Accounts, testing, declarations, releases, quality, enforcement, upcoming deadlines |
+| `references/privacy-permissions.md` | User data, Data safety, account deletion, permissions and APIs |
+| `references/device-security.md` | Device abuse, deception, target API, SDKs, malware |
+| `references/monetization-listing.md` | Payments, subscriptions, ads, Families, store listing, spam, functionality |
+| `references/content-policies.md` | Restricted content, impersonation, intellectual property |
 
 ## Sources
 
-Condensed from Google's documentation, fetched 2026-12-04:
-
-- [Publish apps to the Google Workspace Marketplace](https://developers.google.com/workspace/marketplace/how-to-publish)
-- [Configure OAuth](https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen)
-- [Configure your app in the Marketplace SDK](https://developers.google.com/workspace/marketplace/enable-configure-sdk)
-- [Create a store listing](https://developers.google.com/workspace/marketplace/create-listing)
-- [App review process and requirements](https://developers.google.com/workspace/marketplace/about-app-review)
-- [Update or unpublish a listing](https://developers.google.com/workspace/marketplace/manage-app-listing)
-- [Program policies](https://developers.google.com/workspace/marketplace/terms/policies)
-- [Branding guidelines](https://developers.google.com/workspace/marketplace/terms/branding)
-
-Google updates these pages; when a verdict depends on an exact rule, check the source.
+Condensed from the [Google Play Developer Policy Center](https://play.google.com/about/developer-content-policy/) and [Play Console Help](https://support.google.com/googleplay/android-developer/), fetched 2026-12-04, including the October 29, 2026 policy update. Each reference file lists the exact pages it draws on. Policies change often; check the source when a verdict depends on an exact rule or date.
 
 ## License
 
-[CC BY 4.0](LICENSE). The reference material is adapted from Google Developers documentation, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Google. This project isn't affiliated with or endorsed by Google. Google Workspace™ is a trademark of Google LLC.
+[MIT](LICENSE) for this skill's own text. The reference files are summaries of Google's policies, with links to the originals; Google's policy text remains Google's, and the linked pages are authoritative. This project isn't affiliated with or endorsed by Google. Google Play and Android are trademarks of Google LLC.
